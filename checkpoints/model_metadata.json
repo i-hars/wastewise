@@ -1,0 +1,71 @@
+{
+    "project": "WasteWise",
+    "model": {
+        "architecture": "MobileNetV3-Large",
+        "framework": "PyTorch",
+        "export_format": "TorchScript",
+        "model_file": "mobilenetv3_large_torchscript.pt",
+        "num_classes": 12
+    },
+    "classes": [
+        "battery",
+        "biological",
+        "brown-glass",
+        "cardboard",
+        "clothes",
+        "green-glass",
+        "metal",
+        "paper",
+        "plastic",
+        "shoes",
+        "trash",
+        "white-glass"
+    ],
+    "class_to_idx": {
+        "battery": 0,
+        "biological": 1,
+        "brown-glass": 2,
+        "cardboard": 3,
+        "clothes": 4,
+        "green-glass": 5,
+        "metal": 6,
+        "paper": 7,
+        "plastic": 8,
+        "shoes": 9,
+        "trash": 10,
+        "white-glass": 11
+    },
+    "preprocessing": {
+        "color_mode": "RGB",
+        "resize": 232,
+        "center_crop": 224,
+        "input_size": [
+            224,
+            224
+        ],
+        "normalization": {
+            "mean": [
+                0.485,
+                0.456,
+                0.406
+            ],
+            "std": [
+                0.229,
+                0.224,
+                0.225
+            ]
+        }
+    },
+    "evaluation": {
+        "test_images": 2325,
+        "test_accuracy": 0.9561,
+        "macro_f1": 0.9409,
+        "weighted_f1": 0.9559
+    },
+    "export_verification": {
+        "comparison_images": 128,
+        "prediction_agreement": 100.0,
+        "max_logit_difference": 1.1444091796875e-05,
+        "max_softmax_difference": 1.3113021850585938e-06
+    }
+}
